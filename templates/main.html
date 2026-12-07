@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Main</title>
+    {% include 'rooter.html' %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+<body class="blur-effect-high">
+{% include 'colors.html' %}
+
+<!-- ⭐ Thumbnail Progress Panel -->
+<div class="thumb-progress-panel" id="thumbProgressPanel">
+    <div class="thumb-progress-inner">
+        <div class="thumb-progress-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                <circle cx="8.5" cy="8.5" r="1.5"/>
+                <polyline points="21 15 16 10 5 21"/>
+            </svg>
+        </div>
+        <div class="thumb-progress-content">
+            <div class="thumb-progress-label">
+                <span class="thumb-progress-text" id="thumbProgressText">Generating thumbnails...</span>
+                <span class="thumb-progress-count" id="thumbProgressCount">0 / 0</span>
+            </div>
+            <div class="thumb-progress-track">
+                <div class="thumb-progress-bar" id="thumbProgressBar"></div>
+            </div>
+        </div>
+        <div class="thumb-progress-percent" id="thumbProgressPercent">0%</div>
+    </div>
+</div>
+
+<div class="main-content" id="mainContent">
+    <div class="media-grid" id="mediaGrid"></div>
+    <div class="loading" id="loading">Loading</div>
+</div>
+
+<!-- Media Modal -->
+<div class="media-modal" id="mediaModal">
+    <div class="modal-overlay" id="modalOverlay"></div>
+    <div class="modal-content">
+        <button class="close-btn" id="closeModal">&times;</button>
+        <div id="mediaDisplay"></div>
+        <div class="media-info border-radius-large" id="mediaInfo"></div>
+    </div>
+</div>
+
+<script>
+    const mediaType = '{{ media_type|default("videos") }}';
+    window.AxiomMedia = window.AxiomMedia || {};
+    window.AxiomMedia.currentMediaType = mediaType;
+</script>
+<script src="{{ url_for('static', filename='js/core.js') }}"></script>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

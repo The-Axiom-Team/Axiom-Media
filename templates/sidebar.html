@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sidebar - Filters</title>
+    {% include 'rooter.html' %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/sidebar.css') }}">
+</head>
+<body>
+{% include 'colors.html' %}
+{% include 'rain.html' %}
+
+<div class="sidebar" id="sidebar">
+
+    <!-- Header -->
+    <div class="sidebar-header margin-high">
+        <h2>
+            {% if media_type == 'videos' %}
+            <svg class="header-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="23 7 16 12 23 17 23 7"/>
+                <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+            </svg>
+            {% else %}
+            <svg class="header-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                <circle cx="8.5" cy="8.5" r="1.5"/>
+                <polyline points="21 15 16 10 5 21"/>
+            </svg>
+            {% endif %}
+            {{ media_type|capitalize|default("Videos") }}
+        </h2>
+    </div>
+
+    <!-- ⭐ Media Type Switcher -->
+    <div class="filter-section margin-high">
+        <div class="media-type-switcher blur-effect-high rain-drop-effect border-shadow radius">
+            <button class="media-type-btn {% if media_type == 'videos' %}active{% endif %}" data-media-type="videos">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="23 7 16 12 23 17 23 7"/>
+                    <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+                </svg>
+                Videos
+            </button>
+            <button class="media-type-btn {% if media_type == 'pictures' %}active{% endif %}" data-media-type="pictures">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                    <circle cx="8.5" cy="8.5" r="1.5"/>
+                    <polyline points="21 15 16 10 5 21"/>
+                </svg>
+                Pictures
+            </button>
+            <div class="media-type-slider"></div>
+        </div>
+    </div>
+
+    <!-- ⭐ Region Flags -->
+    <div class="filter-section margin-high">
+        <h3 class="section-title margin-low">
+            <svg class="section-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="2" y1="12" x2="22" y2="12"/>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+            Region
+        </h3>
+        <div class="region-flags" id="regionFilters">
+            <div class="region-flag blur-effect-high rain-drop-effect" data-region="usa" title="USA">
+                <svg viewBox="0 0 640 480" class="flag-svg">
+                    <g fill="#bd3d44">
+                        <path d="M0 0h640v37H0zM0 74h640v37H0zM0 148h640v37H0zM0 222h640v37H0zM0 296h640v37H0zM0 370h640v37H0zM0 444h640v37H0z"/>
+                    </g>
+                    <g fill="#fff">
+                        <path d="M0 37h640v37H0zM0 111h640v37H0zM0 185h640v37H0zM0 259h640v37H0zM0 333h640v37H0zM0 407h640v37H0z"/>
+                    </g>
+                    <path fill="#192f5d" d="M0 0h256v259H0z"/>
+                    <g fill="#fff">
+                        <circle cx="30" cy="30" r="12"/><circle cx="80" cy="30" r="12"/><circle cx="130" cy="30" r="12"/><circle cx="180" cy="30" r="12"/><circle cx="230" cy="30" r="12"/>
+                        <circle cx="55" cy="65" r="12"/><circle cx="105" cy="65" r="12"/><circle cx="155" cy="65" r="12"/><circle cx="205" cy="65" r="12"/>
+                        <circle cx="30" cy="100" r="12"/><circle cx="80" cy="100" r="12"/><circle cx="130" cy="100" r="12"/><circle cx="180" cy="100" r="12"/><circle cx="230" cy="100" r="12"/>
+                        <circle cx="55" cy="135" r="12"/><circle cx="105" cy="135" r="12"/><circle cx="155" cy="135" r="12"/><circle cx="205" cy="135" r="12"/>
+                        <circle cx="30" cy="170" r="12"/><circle cx="80" cy="170" r="12"/><circle cx="130" cy="170" r="12"/><circle cx="180" cy="170" r="12"/><circle cx="230" cy="170" r="12"/>
+                        <circle cx="55" cy="205" r="12"/><circle cx="105" cy="205" r="12"/><circle cx="155" cy="205" r="12"/><circle cx="205" cy="205" r="12"/>
+                    </g>
+                </svg>
+                <span class="region-label">USA</span>
+                <span class="region-badge" data-region-count="usa">0</span>
+            </div>
+            <div class="region-flag blur-effect-high rain-drop-effect" data-region="japan" title="Japan">
+                <svg viewBox="0 0 640 480" class="flag-svg">
+                    <rect width="640" height="480" fill="#fff"/>
+                    <circle cx="320" cy="240" r="120" fill="#bc002d"/>
+                </svg>
+                <span class="region-label">Japan</span>
+                <span class="region-badge" data-region-count="japan">0</span>
+            </div>
+            <div class="region-flag blur-effect-high rain-drop-effect" data-region="iran" title="Iran">
+                <svg viewBox="0 0 640 480" class="flag-svg">
+                    <rect width="640" height="160" fill="#239f40"/>
+                    <rect y="160" width="640" height="160" fill="#fff"/>
+                    <rect y="320" width="640" height="160" fill="#da0000"/>
+                    <g fill="#da0000" transform="translate(320,240)">
+                        <circle r="40" fill="#da0000"/>
+                        <circle r="30" fill="#fff"/>
+                        <circle r="20" fill="#da0000"/>
+                    </g>
+                </svg>
+                <span class="region-label">Iran</span>
+                <span class="region-badge" data-region-count="iran">0</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Channels (only for videos) -->
+    {% if media_type == 'videos' %}
+    <div class="filter-section margin-high">
+        <h3 class="section-title margin-low">
+            <svg class="section-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                <rect x="2" y="2" width="20" height="20" rx="2.18"/>
+                <path d="M8 2v20"/>
+                <path d="M16 2v20"/>
+                <path d="M2 8h20"/>
+                <path d="M2 16h20"/>
+            </svg>
+            Channels
+        </h3>
+        <div class="filter-list" id="channelFilters"></div>
+    </div>
+    {% endif %}
+
+    <!-- Categories -->
+    <div class="filter-section margin-high">
+        <h3 class="section-title margin-low">
+            <svg class="section-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+            </svg>
+            Categories
+        </h3>
+        <div class="filter-list" id="categoryFilters"></div>
+    </div>
+
+    <!-- Types -->
+    <div class="filter-section margin-high">
+        <h3 class="section-title margin-low">
+        <svg class="section-icon" width="16" height="16" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="-5.0 -10.0 110.0 135.0">
+        <path style="fill: var(--text-primary);" d="m14.504 54.867c-0.21875-1.5859-0.34375-3.2188-0.34375-4.8789 0-19.758 16.074-35.832 35.832-35.832 1.8047 0 3.5859 0.14453 5.3164 0.39062 0.19531-1.7578 0.5625-3.4883 1.1953-5.2188-2.1211-0.36719-4.293-0.53516-6.5117-0.53516-22.711 0-41.199 18.488-41.199 41.199 0 2.1445 0.17188 4.2695 0.46484 6.3164 1.6836-0.66016 3.4141-1.1484 5.2461-1.4414z"/>
+        <path style="fill: var(--text-primary);" d="m85.434 44.672c0.24219 1.7305 0.39062 3.5117 0.39062 5.3164 0 19.758-16.074 35.855-35.832 35.855-1.6836 0-3.3164-0.12109-4.9258-0.33984-0.26953 1.7578-0.70703 3.5117-1.3672 5.2422 2.0508 0.29297 4.1484 0.46484 6.293 0.46484 22.734 0 41.199-18.488 41.199-41.223 0-2.1953-0.17188-4.3672-0.51172-6.4883-1.6602 0.58984-3.418 0.97656-5.2461 1.1719z"/>
+        <path style="fill: var(--text-primary);" d="m96.641 29.902c-1.1484-1.1484-3.0078-1.1484-4.1523 0-1.1523 1.1523-2.3555 2.0117-3.5977 2.6641l-21.457-21.453c0.64844-1.2422 1.5117-2.4453 2.6641-3.5977 1.1484-1.1484 1.1484-3.0078 0-4.1523-1.1484-1.1484-3.0078-1.1484-4.1523 0-7.8555 7.8555-6.4648 17.234-3.9883 26.008-9.0664-2.4023-18.715-3.3047-27.301 5.2852-8.1289 8.1289-6.9219 17.617-4.4766 26.512-8.9648-2.4258-18.516-3.5195-26.816 4.7812-1.1484 1.1484-1.1484 3.0078 0 4.1523 1.1484 1.1445 3.0039 1.1445 4.1523 0 1.1445-1.1445 2.3242-2.0273 3.5273-2.7344l21.598 21.594c-0.70703 1.2031-1.5898 2.3828-2.7344 3.5273-1.1484 1.1484-1.1484 3.0078 0 4.1523 1.1484 1.1484 3.0078 1.1484 4.1523 0 8.3008-8.3008 7.207-17.848 4.7773-26.816 8.8984 2.4453 18.387 3.6523 26.512-4.4766 8.5898-8.5898 7.6875-18.234 5.2852-27.301 8.7734 2.4727 18.152 3.8672 26.008-3.9883 1.1445-1.1523 1.1445-3.0078 0-4.1562zm-61.996 52.758-17.305-17.309c4.5625-0.43359 9.4922 0.88281 14.816 2.4922 1.6094 5.3242 2.9219 10.258 2.4883 14.816zm2.2188-19.523c-1.6328-5.375-2.9961-10.344-2.5703-14.898l17.469 17.469c-4.5547 0.42578-9.5234-0.94141-14.898-2.5703zm24.332-1.9414c-1.0234 1.0234-2.0781 1.8281-3.1562 2.4805l-21.715-21.715c0.65234-1.0781 1.457-2.1328 2.4805-3.1562 1.0117-1.0117 2.0469-1.8477 3.1016-2.5352l21.824 21.824c-0.6875 1.0547-1.5234 2.0898-2.5352 3.1016zm4.8828-9.0586-18.211-18.215c5.0586-0.91797 10.473 0.43359 16.09 2.1211 1.6836 5.6172 3.0352 11.031 2.1211 16.094zm2.5859-20.801c-1.4844-4.8438-2.7891-9.3477-2.7852-13.477l16.262 16.262c-4.1289 0.007812-8.6328-1.3008-13.477-2.7852z"/>
+        </svg>
+            Types
+        </h3>
+        <div id="typeFilters"></div>
+    </div>
+
+    <!-- Age Groups -->
+    <div class="filter-section margin-high">
+        <h3 class="section-title margin-low">
+            <svg class="section-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+            </svg>
+            Age Group
+        </h3>
+        <div class="standard-slider-wrapper blur-effect-high border-shadow rain-drop-effect radius">
+            <div class="standard-slider-label">
+                <span>Age</span>
+                <span id="ageSliderValue">Off</span>
+            </div>
+            <input type="range"
+                id="ageSlider"
+                class="standard-slider"
+                min="0"
+                max="5"
+                step="1"
+                value="0">
+        </div>
+    </div>
+
+</div><!-- /.sidebar -->
+
+<!-- Stars Panel (بیرون از sidebar) -->
+<div class="stars-panel" id="starsPanel">
+    <div class="stars-panel-header">
+        <h2 class="stars-panel-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+            Stars
+        </h2>
+        <button class="stars-panel-close" id="starsPanelClose">&times;</button>
+    </div>
+    <div class="stars-panel-content" id="starsPanelContent"></div>
+</div>
+
+<script>
+    const mediaType = '{{ media_type|default("videos") }}';
+    window.AxiomMedia = window.AxiomMedia || {};
+    window.AxiomMedia.currentMediaType = mediaType;
+</script>
+<script src="{{ url_for('static', filename='js/core.js') }}"></script>
+<script src="{{ url_for('static', filename='js/sidebar.js') }}"></script>
+</body>
+</html>

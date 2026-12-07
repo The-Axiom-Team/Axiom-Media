@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Footer - Search</title>
+    {% include 'rooter.html' %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/footer.css') }}">
+</head>
+<body class="blur-effect-high rain-drop-effect">
+{% include 'colors.html' %}
+{% include 'rain.html' %}
+
+<div class="footer-container">
+        <input type="text" class="footer-input" id="searchBox" placeholder="What Can I Get You?">
+</div>
+
+<script>
+    const mediaType = '{{ media_type|default("videos") }}';
+    window.AxiomMedia = window.AxiomMedia || {};
+    window.AxiomMedia.currentMediaType = mediaType;
+</script>
+<script src="{{ url_for('static', filename='js/core.js') }}"></script>
+<script src="{{ url_for('static', filename='js/footer.js') }}"></script>
+</body>
+</html>
